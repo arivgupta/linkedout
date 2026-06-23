@@ -8,6 +8,10 @@ motivational (and shamelessly punny) quote every time you land on the feed.
 
 One toggle. That's it.
 
+## Demo
+
+![LinkedOut in action — clicking the toolbar icon instantly swaps the feed for a focus card](screenshots/demo.gif)
+
 ## Screenshots
 
 The home feed, replaced with a focus card and a random quote:
