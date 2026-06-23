@@ -1,4 +1,6 @@
-# LinkedIn Feed Blocker
+# LinkedOut
+
+> Tune out the LinkedIn feed and stay focused.
 
 A tiny Chrome extension that hides the LinkedIn home feed so you stop
 doom-scrolling. In its place it shows a calm focus card with a fresh
@@ -33,7 +35,7 @@ Settings sync across your Chrome profile; the count and snooze are stored locall
 
 1. Open `chrome://extensions` in Chrome.
 2. Turn on **Developer mode** (top-right).
-3. Click **Load unpacked** and select this folder (`linkedin-feed-blocker`).
+3. Click **Load unpacked** and select this folder (`linkedout`).
 4. Pin the extension (puzzle-piece menu → pin).
 5. Open or refresh [linkedin.com/feed](https://www.linkedin.com/feed/) — the feed is gone.
 
@@ -48,7 +50,7 @@ and no accounts. Your toggle state syncs via Chrome's built-in sync; the
 ## Build a shareable zip
 
 ```bash
-zip -r linkedin-feed-blocker.zip . -x ".git/*" ".gitignore" "*.zip" "*.DS_Store"
+zip -r linkedout.zip . -x ".git/*" ".gitignore" "*.zip" "*.DS_Store" "screenshots/*"
 ```
 
 Send that zip to anyone — they unzip it and load it unpacked with the steps

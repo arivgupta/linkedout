@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "LinkedIn Feed Blocker",
+  "name": "LinkedOut",
   "version": "1.0.0",
-  "description": "Hide the LinkedIn home feed so you stop doom-scrolling. One toggle, plus a fresh motivational (and punny) quote every time.",
+  "description": "Tune out the LinkedIn feed. Hides the home feed so you stop doom-scrolling, replacing it with a calm focus card and a fresh quote.",
   "permissions": ["storage"],
   "host_permissions": ["https://www.linkedin.com/*"],
   "icons": {
@@ -13,7 +13,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "LinkedIn Feed Blocker",
+    "default_title": "LinkedOut",
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png",
