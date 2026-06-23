@@ -6,6 +6,16 @@ motivational (and shamelessly punny) quote every time you land on the feed.
 
 One toggle. That's it.
 
+## Screenshots
+
+The home feed, replaced with a focus card and a random quote:
+
+![The blocked feed, showing a focus card with a motivational quote](screenshots/focus-card.png)
+
+The popup — one toggle, a 5-minute snooze, and your "feeds avoided" count:
+
+![The extension popup](screenshots/popup.png)
+
 ## What it does
 
 - Replaces the main infinite-scroll feed with a "stay focused" card
