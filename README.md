@@ -14,7 +14,7 @@ The home feed, replaced with a focus card and a random quote:
 
 ![The blocked feed, showing a focus card with a motivational quote](screenshots/focus-card.png)
 
-The popup — one toggle, a 5-minute snooze, and your "feeds avoided" count:
+The popup — one toggle, a 5-minute snooze, and your time reclaimed:
 
 ![The extension popup](screenshots/popup.png)
 
@@ -23,13 +23,20 @@ The popup — one toggle, a 5-minute snooze, and your "feeds avoided" count:
 - Replaces the main infinite-scroll feed with a "stay focused" card
 - Shows a random quote from a built-in list of 200 (rotates on every load)
 - Matches LinkedIn's light/dark theme automatically — the card blends in
-- Counts how many feeds you've avoided (shown on the card and in the popup)
+- Shows the time you've reclaimed (see below)
 - **Snooze**: a low-key "peek at the feed for 5 min" link (on the card and in
   the popup) that temporarily unblocks, then re-blocks itself automatically
 - Leaves the rest of LinkedIn fully usable — profile, jobs, messaging, search
 - One on/off toggle in the toolbar popup
 
-Settings sync across your Chrome profile; the count and snooze are stored locally.
+Settings sync across your Chrome profile; the time-reclaimed estimate and snooze
+are stored locally.
+
+### How "time reclaimed" is calculated
+
+It's a deliberate estimate, not a stopwatch: each time you land on the blocked
+feed banks `MINUTES_PER_DODGE` (6 minutes, roughly an average scroll session).
+Tweak the constant in `content.js` to taste.
 
 ## Install (load unpacked)
 
@@ -45,7 +52,7 @@ Works in any Chromium browser (Chrome, Edge, Brave, Arc) the same way.
 
 No data ever leaves your browser. There are no analytics, no network requests,
 and no accounts. Your toggle state syncs via Chrome's built-in sync; the
-"feeds avoided" count and snooze timer are stored locally.
+time-reclaimed estimate and snooze timer are stored locally.
 
 ## Build a shareable zip
 

@@ -1,5 +1,5 @@
 const DEFAULTS = { enabled: true };
-const MINUTES_PER_DODGE = 6; // only for migrating older "minutes saved" data
+const MINUTES_PER_DODGE = 6; // for migrating older "feeds avoided" data
 const SNOOZE_MINUTES = 5;
 
 const enabledEl = document.getElementById("enabled");
@@ -12,11 +12,23 @@ const snoozeBtnEl = document.getElementById("snoozeBtn");
 let snoozeUntil = 0;
 let countdownTimer = null;
 
-function feedsAvoidedFrom(s) {
+function minutesFrom(s) {
   s = s || {};
-  return s.feedsAvoided != null
-    ? s.feedsAvoided
-    : Math.round((s.minutesSaved || 0) / MINUTES_PER_DODGE);
+  return s.minutesSaved != null
+    ? s.minutesSaved
+    : (s.feedsAvoided || 0) * MINUTES_PER_DODGE;
+}
+
+// Must match formatSaved() in content.js so the card and popup always agree.
+function reclaimedParts(minutes) {
+  if (minutes >= 60) {
+    const hrs = minutes / 60;
+    return {
+      num: hrs >= 10 ? String(Math.round(hrs)) : hrs.toFixed(1),
+      unit: "hrs reclaimed",
+    };
+  }
+  return { num: String(Math.round(minutes)), unit: "min reclaimed" };
 }
 
 function isSnoozed() {
@@ -69,15 +81,16 @@ function stopCountdown() {
   }
 }
 
-function renderStats(count) {
-  amountEl.textContent = String(count);
-  unitEl.textContent = count === 1 ? "feed avoided" : "feeds avoided";
+function renderStats(minutes) {
+  const p = reclaimedParts(minutes);
+  amountEl.textContent = p.num;
+  unitEl.textContent = p.unit;
 }
 
 chrome.storage.sync.get(DEFAULTS, (s) => render(s.enabled !== false));
 chrome.storage.local.get({ lfbStats: {}, lfbSnoozeUntil: 0 }, (r) => {
   snoozeUntil = r.lfbSnoozeUntil || 0;
-  renderStats(feedsAvoidedFrom(r.lfbStats));
+  renderStats(minutesFrom(r.lfbStats));
   render(enabledEl.checked);
 });
 
@@ -96,7 +109,7 @@ snoozeBtnEl.addEventListener("click", () => {
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === "local") {
     if (changes.lfbStats) {
-      renderStats(feedsAvoidedFrom(changes.lfbStats.newValue));
+      renderStats(minutesFrom(changes.lfbStats.newValue));
     }
     if (changes.lfbSnoozeUntil) {
       snoozeUntil = changes.lfbSnoozeUntil.newValue || 0;

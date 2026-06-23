@@ -10,14 +10,15 @@
 
 const DEFAULTS = { enabled: true };
 
-// Used only to migrate older "minutes saved" data into a feed count.
+// Minutes an average LinkedIn scroll session would have eaten — banked each time
+// you land on the (blocked) feed instead of scrolling.
 const MINUTES_PER_DODGE = 6;
 
 // How long a "peek" lasts before the feed re-blocks itself.
 const SNOOZE_MINUTES = 5;
 
 let settings = { ...DEFAULTS };
-let stats = { feedsAvoided: 0 };
+let stats = { minutesSaved: 0 };
 let statsReady = false;
 let snoozeUntil = 0;
 let snoozeTimer = null;
@@ -116,9 +117,18 @@ function pickQuote() {
   return list[Math.floor(Math.random() * list.length)];
 }
 
+// Must match reclaimedParts() in popup.js so the card and popup always agree.
+function formatSaved(minutes) {
+  if (minutes >= 60) {
+    const hrs = minutes / 60;
+    return (hrs >= 10 ? Math.round(hrs) : hrs.toFixed(1)) + " hrs";
+  }
+  return Math.round(minutes) + " min";
+}
+
 function recordDodge() {
   if (!statsReady) return;
-  stats.feedsAvoided = (stats.feedsAvoided || 0) + 1;
+  stats.minutesSaved = (stats.minutesSaved || 0) + MINUTES_PER_DODGE;
   chrome.storage.local.set({ lfbStats: stats });
 }
 
@@ -140,11 +150,10 @@ function makeFocusCard() {
 
   const stat = document.createElement("p");
   stat.className = "lfb-focus-card__stat";
-  const n = stats.feedsAvoided || 0;
   stat.textContent =
-    n > 0
-      ? n + (n === 1 ? " feed avoided" : " feeds avoided")
-      : "Your focus streak starts now.";
+    (stats.minutesSaved || 0) > 0
+      ? "\u2248 " + formatSaved(stats.minutesSaved) + " reclaimed so far"
+      : "Your focus time starts now.";
 
   const snooze = document.createElement("button");
   snooze.className = "lfb-focus-card__snooze";
@@ -217,10 +226,10 @@ chrome.storage.sync.get(DEFAULTS, (stored) => {
   chrome.storage.local.get({ lfbStats: {}, lfbSnoozeUntil: 0 }, (r) => {
     const s = r.lfbStats || {};
     stats = {
-      feedsAvoided:
-        s.feedsAvoided != null
-          ? s.feedsAvoided
-          : Math.round((s.minutesSaved || 0) / MINUTES_PER_DODGE),
+      minutesSaved:
+        s.minutesSaved != null
+          ? s.minutesSaved
+          : (s.feedsAvoided || 0) * MINUTES_PER_DODGE,
     };
     snoozeUntil = r.lfbSnoozeUntil || 0;
     statsReady = true;
