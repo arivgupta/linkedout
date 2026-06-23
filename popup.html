@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>LinkedIn Feed Blocker</title>
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <img class="logo" src="icons/icon-128.png" alt="" width="28" height="28" />
+        <div class="brand__text">
+          <span class="brand__name">Feed Blocker</span>
+          <span class="brand__status" id="status">Blocking your feed</span>
+        </div>
+      </div>
+      <label class="switch" title="Block the LinkedIn feed">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <div class="snooze" id="snooze">
+      <span class="snooze__label" id="snoozeLabel">Need a quick peek?</span>
+      <button class="snooze__btn" id="snoozeBtn" type="button">
+        Snooze 5 min
+      </button>
+    </div>
+
+    <section class="stats">
+      <div class="stats__hero">
+        <span class="stats__num" id="amount">0</span>
+        <span class="stats__unit" id="unit">feeds avoided</span>
+      </div>
+    </section>
+
+    <footer class="footer">Open or refresh LinkedIn to see it in action.</footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,104 @@
+/*
+ * Visibility is driven by classes toggled on <html> by content.js:
+ *   lfb-feed (blocking on) + lfb-home (on the home /feed/ page)
+ *
+ * LinkedIn uses hashed CSS-in-JS class names that change often, so this is just
+ * a fast instant-hide backup — the real work is done structurally in content.js.
+ */
+
+/* ---------- Home feed (center column, only on /feed/) ---------- */
+html.lfb-feed.lfb-home [data-testid="mainFeed"],
+html.lfb-feed.lfb-home .scaffold-finite-scroll,
+html.lfb-feed.lfb-home .scaffold-finite-scroll__content,
+html.lfb-feed.lfb-home .feed-sort-toggle-dsa__wrapper,
+html.lfb-feed.lfb-home .share-box-feed-entry__wrapper,
+html.lfb-feed.lfb-home [data-view-name="share-box"] {
+  display: none !important;
+}
+
+/* Individual posts/updates — safe to hide anywhere they appear */
+html.lfb-feed [data-view-name="feed-full-update"],
+html.lfb-feed div[data-id^="urn:li:activity:"],
+html.lfb-feed div[data-urn*="urn:li:activity:"],
+html.lfb-feed .feed-shared-update-v2 {
+  display: none !important;
+}
+
+/* ---------- Focus card injected in place of the feed ---------- */
+.lfb-focus-card {
+  margin: 16px 0;
+  padding: 36px 28px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+}
+.lfb-focus-card__emoji {
+  font-size: 36px;
+  line-height: 1;
+}
+.lfb-focus-card__quote {
+  margin: 16px auto 12px;
+  max-width: 460px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #1d1d1f;
+}
+.lfb-focus-card__label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #9a9a9a;
+}
+.lfb-focus-card__stat {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #eaeaea;
+  font-size: 13px;
+  font-weight: 500;
+  color: #0a66c2;
+}
+.lfb-focus-card__snooze {
+  margin-top: 16px;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #9a9a9a;
+  font-size: 12px;
+  font-family: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.lfb-focus-card__snooze:hover {
+  color: #6b6b6b;
+}
+
+/* ---------- Dark theme (matches LinkedIn's dark mode) ---------- */
+html.lfb-dark .lfb-focus-card {
+  background: #1d2226;
+  border-color: #38434f;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+html.lfb-dark .lfb-focus-card__quote {
+  color: #f5f3ef;
+}
+html.lfb-dark .lfb-focus-card__label {
+  color: #828a93;
+}
+html.lfb-dark .lfb-focus-card__stat {
+  border-top-color: #38434f;
+  color: #70b5f9;
+}
+html.lfb-dark .lfb-focus-card__snooze {
+  color: #6c757d;
+}
+html.lfb-dark .lfb-focus-card__snooze:hover {
+  color: #97a1ab;
+}
